@@ -1,6 +1,6 @@
 # roman_scmf
 
-Binary classification of Roman HLTDS transients to identify Type Ia supernovae (SNe Ia; Reza et al. 2026), using Functional Principal Component Analysis (FPCA; light-curve fitter, He et al. 2018) and CatBoost (gradient-boosted decision-tree classifier).
+Binary classification of Roman HLTDS transients to identify Type Ia supernovae (SNe Ia) (Reza et al. 2026), using the Functional Principal Component Analysis (FPCA) light-curve fitter (He et al. 2018) and CatBoost (gradient-boosted decision-tree classifier) (Prokhorenkova et al. 2018).
 
 Each light curve is fitted with an FPCA model, and the resulting fit parameters are used as features by CatBoost, which labels every object as **SN Ia** or **non-SN Ia**. The classifiers are trained on FPCA fits of simulated Roman HLTDS light curves.
 
@@ -58,7 +58,9 @@ roman_scmf/
 ├── Data/
 │   └── Training_Data.csv   (optional) training features of simulated light curves (Sundial), with true type
 ├── requirements.txt
-└── .gitignore
+├── .gitignore
+├── README.md
+└── LICENSE
 ```
 
 Keep all scripts, `eigen_val.txt` and `models/` in the same folder. The scripts find them, and write `output/`, relative to their own location.
@@ -203,6 +205,7 @@ The classification file contains:
 
 - Reza, M., Wang, L., & Hu, L. 2026, *An FPCA-enhanced Ensemble Learning Framework for Photometric Identification of Type Ia Supernovae*, ApJ, 1003(2), 223, doi:[10.3847/1538-4357/ae677b](https://doi.org/10.3847/1538-4357/ae677b)
 - He, S., Wang, L., & Huang, J. Z. 2018, *Characterization of Type Ia Supernova Light Curves Using Principal Component Analysis of Sparse Functional Data*, ApJ, 857(2), 110
+- Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V., & Gulin, A. 2018, *CatBoost: unbiased boosting with categorical features*, Advances in Neural Information Processing Systems (NeurIPS), 31
 
 ## Related work
 
