@@ -1,0 +1,32 @@
+{
+  "bands": [
+    "Z",
+    "Y",
+    "J",
+    "H",
+    "F"
+  ],
+  "feature_cols": [
+    "Z_Pk_Abs_Mag",
+    "Z_Beta1",
+    "Z_Beta2",
+    "Y_Pk_Abs_Mag",
+    "Y_Beta1",
+    "Y_Beta2",
+    "J_Pk_Abs_Mag",
+    "J_Beta1",
+    "J_Beta2",
+    "H_Pk_Abs_Mag",
+    "H_Beta1",
+    "H_Beta2",
+    "F_Pk_Abs_Mag",
+    "F_Beta1",
+    "F_Beta2",
+    "Photoz"
+  ],
+  "n_train": 56883,
+  "params": {
+    "depth": 8,
+    "random_seed": 42
+  }
+}
