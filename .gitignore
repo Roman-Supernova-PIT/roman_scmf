@@ -173,3 +173,7 @@ output/
 catboost_info/
 *.FITS
 *.FITS.gz
+
+# allow the test light curves
+!roman_scmf/tests/data/*.FITS
+!roman_scmf/tests/data/*.FITS.gz
