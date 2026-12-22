@@ -58,6 +58,8 @@ roman_scmf/
 │   │   └── models/             trained CatBoost models (wide, deep, all)
 │   │       └── <model>/model.cbm, metadata.json
 │   └── tests/
+│       ├── test_pipeline.py    tests: fit and classify the test light curves
+│       └── data/               two commissioning light curves used by the tests
 ├── Data/
 │   └── training_data.csv       (optional) training features of simulated light curves (Sundial), with true type
 ├── docs/
@@ -72,10 +74,18 @@ The FPCA template and trained models are installed together with the package, so
 
 ## Installation
 
+Requires Python 3.11 or newer.
+
 ```bash
 git clone https://github.com/Roman-Supernova-PIT/roman_scmf
 cd roman_scmf
 pip install .
+```
+
+or, without cloning:
+
+```bash
+pip install git+https://github.com/Roman-Supernova-PIT/roman_scmf
 ```
 
 This installs the package with its dependencies (`numpy`, `pandas`, `scipy`, `astropy`, `catboost`, `click`) and the three commands `roman-scmf-fit`, `roman-scmf-classify` and `roman-scmf-train`.
@@ -177,6 +187,19 @@ roman-scmf-train --training-data Data/training_data.csv --field deep
 Each run overwrites `roman_scmf/data/models/<field>/model.cbm` (the trained model) and `roman_scmf/data/models/<field>/metadata.json` (bands, feature columns, number of training light curves and CatBoost parameters). CatBoost settings: `depth=8`, `random_seed=42`.
 
 The training file needs one row per light curve with the columns `<band>_Pk_Abs_Mag`, `<band>_Beta1`, `<band>_Beta2`, `Photoz` and `Type` (objects with `Type == 'SNIa'` are labelled SN Ia; everything else is non-SN Ia).
+
+---
+
+## Testing
+
+The tests fit and classify two commissioning light curves (in `roman_scmf/tests/data/`) and check that the outputs have the expected columns, one row per light curve, probabilities between 0 and 1, and types `SNIa` or `Non-SNIa`. To run them from the repository folder:
+
+```bash
+pip install -e ".[test]"
+pytest
+```
+
+The tests also run automatically on GitHub for every push (Python 3.11, 3.12 and 3.13); see the **Actions** tab.
 
 ---
 
