@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software in your work, please cite it using the following metadata."
+authors:
+- family-names: "Reza"
+  given-names: "Moonzarin"
+title: roman_scmf
+url: "https://github.com/Roman-Supernova-PIT/roman_scmf"
+preferred-citation:
+  type: article
+  authors:
+  - family-names: "Reza"
+    given-names: "Moonzarin"
+  - family-names: "Wang"
+    given-names: "Lifan"
+  - family-names: "Hu"
+    given-names: "Lei"
+  title: "An FPCA-enhanced Ensemble Learning Framework for Photometric Identification of Type Ia Supernovae"
+  journal: "The Astrophysical Journal"
+  volume: 1003
+  issue: 2
+  start: 223
+  year: 2026
+  doi: "10.3847/1538-4357/ae677b"

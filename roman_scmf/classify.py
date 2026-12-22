@@ -22,10 +22,10 @@ Options
 
 Usage
 -----
-  python classify.py                                  # field ALL, threshold 0.5
-  python classify.py --field WIDE                     # field WIDE, threshold 0.5
-  python classify.py --field WIDE --threshold 0.7     # field WIDE, threshold 0.7
-  python classify.py --help                           # list options and defaults
+  roman-scmf-classify                                  # field ALL, threshold 0.5
+  roman-scmf-classify --field WIDE                     # field WIDE, threshold 0.5
+  roman-scmf-classify --field WIDE --threshold 0.7     # field WIDE, threshold 0.7
+  roman-scmf-classify --help                           # list options and defaults
 """
 import json
 import os
@@ -35,11 +35,11 @@ import pandas as pd
 import click
 from catboost import CatBoostClassifier
 
-FIT_DIR    = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'output')   # lc_fitting output
+FIT_DIR    = os.path.join(os.getcwd(), 'output')                                 # lc_fitting output (folder the command is run from)
 AUX_DIR    = os.path.join(FIT_DIR, 'auxiliary')                                  # lc_fitting json
 FIELDS     = ['N_WIDE', 'S_WIDE', 'N_DEEP', 'S_DEEP', 'WIDE', 'DEEP', 'ALL']
-MODEL_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models')
-OUT_DIR    = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'output')
+MODEL_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'models')   # package data
+OUT_DIR    = FIT_DIR
 
 
 @click.command(context_settings={'token_normalize_func': str.lower})   # option names case-insensitive

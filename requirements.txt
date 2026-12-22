@@ -1,6 +1,0 @@
-numpy
-pandas
-astropy
-scipy
-catboost
-click

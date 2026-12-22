@@ -1,0 +1,36 @@
+{
+  "template": "https://github.com/Roman-Supernova-PIT/package-template",
+  "commit": "5e23a6e4b8bea8141faae5016de8ec781d1cf727",
+  "checkout": null,
+  "context": {
+    "cookiecutter": {
+      "package_name": "roman_scmf",
+      "module_name": "roman_scmf",
+      "github_snpit_repo_name": "roman_scmf",
+      "short_description": "Binary classification of Roman HLTDS transients to identify SNe Ia with FPCA light-curve fitting and CatBoost",
+      "author_name": "Moonzarin Reza",
+      "author_email": "",
+      "github_username": "MoonzarinReza",
+      "minimum_python_version": "3.11",
+      "use_compiled_extensions": "n",
+      "include_example_code": "n",
+      "include_github_workflows": "y",
+      "autoformat_code": "n",
+      "_project_url": "https://github.com/Roman-Supernova-PIT",
+      "_pit_github_org": "Roman-Supernova-PIT",
+      "_pit_name": "Roman Supernova Project Infrastructure Team",
+      "_sphinx_theme": "alabaster",
+      "_parent_project": "",
+      "install_requires": "",
+      "_copy_without_render": [
+        "docs/_templates",
+        "docs/_static",
+        ".github/workflows",
+        ".github/"
+      ],
+      "_template": "https://github.com/Roman-Supernova-PIT/package-template",
+      "_commit": "5e23a6e4b8bea8141faae5016de8ec781d1cf727"
+    }
+  },
+  "directory": null
+}

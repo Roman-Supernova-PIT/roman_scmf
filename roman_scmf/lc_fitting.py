@@ -24,7 +24,7 @@ Options
 
 Outputs
 -------
-Written to output/ next to this script (created if it does not exist).
+Written to output/ in the folder the command is run from (created if it does not exist).
 Each file name ends with the chosen field, for example:
   --field WIDE  ->  fpca_features_WIDE.csv
   no --field    ->  fpca_features_ALL.csv
@@ -42,16 +42,16 @@ HEAD/PHOT files are searched in --lc-dir and all its subfolders (.FITS or
 .FITS.gz; one pair per object). Missing FIELD is filled with NaN (no field cut
 then), and SNID may be text or an integer.
 
-Keep fpca_model.py, mpfit.py and eigen_val.txt in the same folder as this script.
+The FPCA template (data/eigen_val.txt) is installed with the package.
 
 Usage
 -----
-  python lc_fitting.py --lc-dir /path/to/lc_dir                    # all fields (default)
-  python lc_fitting.py --lc-dir /path/to/lc_dir --field WIDE           # N_WIDE + S_WIDE
-  python lc_fitting.py --lc-dir /path/to/lc_dir --field S_DEEP         # one field
-  python lc_fitting.py --lc-dir /path/to/lc_dir --field N_WIDE --n-comp 3  # 3 FPCA components
-  python lc_fitting.py --lc-dir /path/to/lc_dir --mjd-min 61927 --mjd-max 62672   # all fields, core only
-  python lc_fitting.py --lc-dir /path/to/lc_dir --field DEEP --max-objects 10     # quick test
+  roman-scmf-fit --lc-dir /path/to/lc_dir                    # all fields (default)
+  roman-scmf-fit --lc-dir /path/to/lc_dir --field WIDE           # N_WIDE + S_WIDE
+  roman-scmf-fit --lc-dir /path/to/lc_dir --field S_DEEP         # one field
+  roman-scmf-fit --lc-dir /path/to/lc_dir --field N_WIDE --n-comp 3  # 3 FPCA components
+  roman-scmf-fit --lc-dir /path/to/lc_dir --mjd-min 61927 --mjd-max 62672   # all fields, core only
+  roman-scmf-fit --lc-dir /path/to/lc_dir --field DEEP --max-objects 10     # quick test
 """
 
 import glob
@@ -65,17 +65,20 @@ from astropy import units as u
 from astropy.cosmology import FlatLambdaCDM
 from astropy.table import Table
 
-from fpca_model import load_eigen, mpfit_run_flux
+try:
+    from .fpca_model import load_eigen, mpfit_run_flux      # installed, or run with python -m
+except ImportError:
+    from fpca_model import load_eigen, mpfit_run_flux       # run as python roman_scmf/lc_fitting.py
 
 import warnings
 warnings.filterwarnings("ignore")
 
-SCRIPT_DIR   = os.path.dirname(os.path.abspath(__file__))
-EIGEN_FILE   = os.path.join(SCRIPT_DIR, 'eigen_val.txt')   # kept next to this script
+DATA_DIR     = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')   # package data
+EIGEN_FILE   = os.path.join(DATA_DIR, 'eigen_val.txt')     # FPCA template and principal components
 HEAD_PATTERN = '*HEAD.FITS*'
 COSMO        = FlatLambdaCDM(H0=70, Om0=0.3)               # for absolute magnitudes
 
-OUT_DIR      = os.path.join(SCRIPT_DIR, 'output')          # created if it does not exist
+OUT_DIR      = os.path.join(os.getcwd(), 'output')          # in the folder the command is run from; created if needed
 AUX_DIR      = os.path.join(OUT_DIR, 'auxiliary')          # long/wide fits and json
 
 MODEL_BANDS = {

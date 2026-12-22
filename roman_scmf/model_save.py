@@ -16,16 +16,17 @@ Options
 
 Outputs
 -------
-  models/<field>/model.cbm       trained CatBoost model
-  models/<field>/metadata.json   bands, feature columns, number of training
+  data/models/<field>/model.cbm       trained CatBoost model
+  data/models/<field>/metadata.json   bands, feature columns, number of training
                                  light curves and CatBoost parameters
-  (models/ is created next to this script; classify.py reads it from there)
+  (models are saved in the package's data/models/ folder, where classify.py reads them;
+   install with pip install -e . to retrain)
 
 Usage
 -----
-  python model_save.py --training-data /path/to/training_data                 # all (default)
-  python model_save.py --training-data /path/to/training_data --field wide
-  python model_save.py --training-data /path/to/training_data --field deep
+  roman-scmf-train --training-data /path/to/training_data                 # all (default)
+  roman-scmf-train --training-data /path/to/training_data --field wide
+  roman-scmf-train --training-data /path/to/training_data --field deep
 """
 import json
 import os
@@ -35,7 +36,7 @@ import pandas as pd
 import click
 from catboost import CatBoostClassifier
 
-MODEL_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models')   # next to this script
+MODEL_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'models')   # package data
 FIELD_BANDS = {
     'wide': ['R', 'Z', 'Y', 'J', 'H'],
     'deep': ['Z', 'Y', 'J', 'H', 'F'],

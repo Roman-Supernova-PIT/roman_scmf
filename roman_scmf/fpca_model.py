@@ -22,7 +22,10 @@ mpfit_run_flux : fit the model to one band with mpfit
 import numpy as np
 from scipy.interpolate import interp1d
 
-from mpfit import mpfit
+try:
+    from .mpfit import mpfit       # installed, or run with python -m
+except ImportError:
+    from mpfit import mpfit        # run as a plain script
 
 PHASE_MIN, PHASE_MAX = -10.0, 40.0      # rest-frame phase window of the templates (days)
 
