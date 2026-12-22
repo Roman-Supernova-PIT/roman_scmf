@@ -77,6 +77,12 @@ The FPCA template and trained models are installed together with the package, so
 Requires Python 3.11 or newer.
 
 ```bash
+pip install roman_scmf
+```
+
+Or install the latest version from GitHub:
+
+```bash
 git clone https://github.com/Roman-Supernova-PIT/roman_scmf
 cd roman_scmf
 pip install .
